@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +24,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
+
+    <>
+      <div className="header">
+        <ul className="" style={{ listStyleType: "none", display: "flex", gap: "10px" }}>
+          <li><Link href="/">Home</Link></li>
+          <li><Link href="/task">Task</Link></li>
+          <li><Link href="/create_tasks">Contact</Link></li>
+
+        </ul>
+
+      </div>
+
+      <div className="bg-gray-100 min-h-screen">
+        <html
+          lang="en"
+          className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+        >
+          <body className="min-h-full flex flex-col">{children}</body>
+        </html>
+      </div>
+      <div className="header"></div>
+    </>
   );
 }
